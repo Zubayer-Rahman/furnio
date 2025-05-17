@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="scss/pages/cart.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <script src="/index.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <title>FURNIO</title>
+</head>
+<body>
+    <nav class="navbar common"> 
+        <img class="logo " src="upload/logo.svg" width="185px" height="41px"></img>
+        <ul class="nav-links">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="side-nav">
+            <a href=""><img src="upload/icons/search.svg" alt="search-icon"></a>
+            <a href=""><img src="upload/icons/cart.svg" alt="cart-icon"></a>
+        </div>
+    </nav>
+    
+    <div class="cart_banner-conatiner">
+        <img src="upload/cart_banner.svg" alt="cart_banner_with_navigation" class="cart_banner">
+    </div>
+
+    <div class="checkout-container">
+        <div class="quantity">
+            <table>
+                <tr>
+                    <th></th>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Subtotal</th>
+                </tr>
+                <tr>
+                    <td>
+                        <img src="upload/products/lamp.webp" alt="lamp" width="105px" height="105px">
+                    </td>
+                    <td>${item.name}</td>
+                    <td>${item.price}</td>
+                    <td>${quantity}</td>
+                    <td>${250.00}</td>
+                    <td><i class="fa-crosshairs"></i></td>
+                </tr>
+                <tr>
+                    <td>
+                        <img src="upload/products/lamp.webp" alt="lamp" width="105px" height="105px">
+                    </td>
+                    <td>${item.name}</td>
+                    <td>${item.price}</td>
+                    <td>${quantity}</td>
+                    <td>${250.00}</td>
+                    <td><i class="fa-crosshairs"></i></td>
+                </tr>
+                <tr>
+                    <td>
+                        <img src="upload/products/lamp.webp" alt="lamp" width="105px" height="105px">
+                    </td>
+                    <td>${item.name}</td>
+                    <td>${item.price}</td>
+                    <td>${quantity}</td>
+                    <td>${250.00}</td>
+                    <td><i class="fa-crosshairs"></i></td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="checkout">
+            <div>
+                <h2 class="checkout-heading">CART TOTALS</h2>
+                <div class="subtotal">
+                    <p>subtotal:</p>
+                    <p>${price}</p>
+                </div>
+                <div class="total-amount">
+                    <p>Total:</p>
+                    <p>${total_price}</p>
+                </div>
+                <button type="button" class="checkout-btn" role="button">Check Out</button>
+            </div>
+        </div>
+    </div>
+
+    <img src="upload/common_information.svg" alt="" class="common_banner">
+
+
+    <footer class="common footer">
+        <div class="footer-container">
+            <div class="footer-items">
+                <div class="footer-logo">
+                    <h3>FURNIO.</h3>
+                    <p>400 University Drive Suite 200 Coral Gables, <br>Fl3314 USA </p>
+                </div>
+                <div class="footer-nav-links">
+                    <p>Links</p>
+                    <ul>
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <a href=""><p>Help</p></a>
+                    <a href=""><p>Payment Options</p></a>
+                    <a href=""><p>Returns</p></a>
+                    <a href=""><p>Privacy Policies</p></a>
+                </div>
+                <div class="footer-newsletter">
+                    <a href=""><p>Newsletter</p></a>
+                    <div>
+                        <input type="email" placeholder="Enter your email"> SUBSCRIBE
+                    </div>
+                </div>
+            </div><br>
+            <div class="footer-comp-rights">
+                <hr>
+                <p>2025 © FURNIO. All rights reserved.</p>
+            </div>
+        </div>
+        
+    </footer>
+</body>
+</html>

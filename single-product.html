@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="scss/pages/single-product.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <script src="/index.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <title>FURNIO</title>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            let itemName = localStorage.getItem('itemName');
+            // let itemImage = localStorage.getItem('itemImage');
+            let itemCategory = localStorage.getItem('itemCategory');
+            let itemPrice = localStorage.getItem('itemPrice');
+
+            console.log({ itemName, itemImage, itemCategory, itemPrice });
+
+            document.querySelector('.single-product-title').innerText = itemName;
+            document.querySelector('.single-product-price').innerText = itemPrice;
+            // document.querySelector('.single-product-image').src = itemImage;
+            document.querySelector('.single-product-category').innerText = itemCategory;
+        })
+    </script>
+</head>
+<body>
+    <nav class="navbar common"> 
+        <img class="logo " src="upload/logo.svg" width="185px" height="41px"></img>
+        <ul class="nav-links">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="side-nav">
+            <a href=""><img src="upload/icons/search.svg" alt="search-icon"></a>
+            <a href=""><img src="upload/icons/cart.svg" alt="cart-icon"></a>
+        </div>
+    </nav>
+<br>    
+<br>
+    <div class="navigator">
+        <p>Your Wished Product!</p>
+    </div>
+
+    <div class="single-product">
+        <div class="product-container">
+            <div class="product-image">
+                <img class="single-product-image" src="" alt="" width="423px" height="500px" >
+            </div>
+            <div class="product-details">
+                <h1 class="single-product-title"></h1>
+                <p class="single-product-category"></p>
+                <p class="single-product-price"></p>
+                <p class="single-product-short_description">A stylish and comfortable modern that fits perfectly in any living room.</p>
+                <div class="single-product-size">
+                    <p>Size</p>
+                    <div class="size-options">
+                        <button type="button" class="size-option">S</button>
+                        <button type="button" class="size-option">M</button>
+                        <button type="button" class="size-option">L</button>
+                        <button type="button" class="size-option">XL</button>
+                    </div>
+                </div>
+                <div class="single-product-color">
+                    <p>color</p>
+                    <div class="color-options">
+                        <button class="color-option" style="background-color: #816DFA;"></button>
+                        <button class="color-option" style="background-color: #ebe2e2;"></button>
+                        <button class="color-option" style="background-color: #B88E2F;"></button>
+                        <button class="color-option" style="background-color: #000;"></button>
+                    </div>
+                </div>
+                <div class="product-add-quantity">
+                    <input name="quantity" type="number" value="0" min="1" max="10" class="product-quantity-input">
+                    <a href="cart.html"><button class="add-to-cart">Add to Cart</button></a>
+                </div>
+                <p for="quantity" style="font-size: 13px;">*Note: You can order upto 10 at once!</p>
+            </div>
+        </div>
+    </div>
+    <!-- <div class="single-product-full_description">
+        <h2>Product Description</h2>
+        <p>This modern sofa is designed with both style and comfort in mind. Its sleek lines and premium leather upholstery make it a perfect addition to any contemporary living space. The plush cushions provide exceptional comfort, making it ideal for lounging or entertaining guests.</p>
+    </div> -->
+
+    <footer class="common footer">
+        <div class="footer-container">
+            <div class="footer-items">
+                <div class="footer-logo">
+                    <h3>FURNIO.</h3>
+                    <p>400 University Drive Suite 200 Coral Gables, <br>Fl3314 USA </p>
+                </div>
+                <div class="footer-nav-links">
+                    <p>Links</p>
+                    <ul>
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <a href=""><p>Help</p></a>
+                    <a href=""><p>Payment Options</p></a>
+                    <a href=""><p>Returns</p></a>
+                    <a href=""><p>Privacy Policies</p></a>
+                </div>
+                <div class="footer-newsletter">
+                    <a href=""><p>Newsletter</p></a>
+                    <div>
+                        <input type="email" placeholder="Enter your email"> SUBSCRIBE
+                    </div>
+                </div>
+            </div><br>
+            <div class="footer-comp-rights">
+                <hr>
+                <p>2025 © FURNIO. All rights reserved.</p>
+            </div>
+        </div>
+        
+    </footer>
+    
+</body>
+</html>
