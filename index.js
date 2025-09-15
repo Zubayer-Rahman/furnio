@@ -2,7 +2,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const swiper = new Swiper('.swiper', {
         direction: 'horizontal',
         grabcursor: true,
-        slidesPerView: 2,
+        slidesPerView: 1.5,
         spacebetween: 10,
         loop: true,
         speed: 1000,
@@ -91,12 +91,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
       single_products.forEach((items) => {
         items.addEventListener('click', (event) => {
-          event.preventDefault;
+          event.preventDefault();
 
-          const productName = items.querySelector('.product-name').textContent;
-          const productImage = items.querySelector('.shop-product-image').src;
-          const productCategory = items.querySelector('.product-category').textContent;
-          const productPrice = items.querySelector('.product-price').textContent;
+          const productName = items.querySelector('.product-name')?.textContent || "";
+          const productImage = items.querySelector('.shop-product-image')?.src || "";
+          const productCategory = items.querySelector('.product-category')?.textContent || "";
+          const productPrice = items.querySelector('.product-price')?.textContent || "";
 
 
           localStorage.setItem('itemName', productName);

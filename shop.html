@@ -7,15 +7,39 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
-    <script src="index.js"></script>
+    <script src="js/cart.js"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>  
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <title>FURNIO</title>
 
+    <style>
+        .cart-counter {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #B88E2F;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            display: none;
+            font-size: 12px;
+            text-align: center;
+            line-height: 18px;
+        }
+        .side-nav a {
+            position: relative;
+            display: inline-block;
+        }
+    </style>
+
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-
             const productContent = document.querySelector('.shop-product-container');
+            const paginationContainer = document.querySelector('.pagination');
+            const PRODUCTS_PER_PAGE = 6;
+            let currentPage = 1;
+            let allProducts = [];
 
             if (!productContent) {
                 console.error('Product container not found');
@@ -24,68 +48,91 @@
             
             productContent.innerHTML = ''; 
 
-            const all_products = [
-                { type: "chair", name: "Slytherine", category: "Stylish cafe chair", price: 2500.00 },
-                { type: "lamp", name: "Kach", category: "Stylish mirror", price: 250.00 },
-                { type: "sofa5", name: "sremangal", category: "comfy sofa", price: 2500.00 },
-                { type: "chair", name: "Slytherine", category: "Stylish cafe chair", price: 2500.00 },
-                { type: "table", name: "Slytherine", category: "Stylish cafe chair", price: 2500.00 },
-                { type: "sofa5", name: "Slytherine", category: "Stylish cafe chair", price: 2500.00 },
-                { type: "chair", name: "Slytherine", category: "Stylish cafe chair", price: 2500.00 },
-                { type: "lamp", name: "Slytherine", category: "Stylish cafe chair", price: 2500.00 },
-                { type: "sofa", name: "Slytherine", category: "Stylish cafe chair", price: 2500.00 },
-                { type: "chair", name: "Slytherine", category: "Stylish cafe chair", price: 2500.00 },
-                { type: "lamp", name: "Slytherine", category: "Stylish cafe chair", price: 2500.00 },
-                { type: "sofa2", name: "Slytherine", category: "Stylish cafe chair", price: 2500.00 },
-                { type: "chair", name: "Slytherine", category: "Stylish cafe chair", price: 2500.00 },
-                { type: "table", name: "Slytherine", category: "Stylish cafe chair", price: 2500.00 },
-                { type: "sofa2", name: "Slytherine", category: "Stylish cafe chair", price: 2500.00 },
-                { type: "chair", name: "Slytherine", category: "Stylish cafe chair", price: 2500.00 },
-                { type: "lamp", name: "Slytherine", category: "Stylish cafe chair", price: 2500.00 },
-                { type: "sofa3", name: "Slytherine", category: "Stylish cafe chair", price: 2500.00 },
-                { type: "chair", name: "Slytherine", category: "Stylish cafe chair", price: 2500.00 },
-                { type: "table", name: "Slytherine", category: "Stylish cafe chair", price: 2500.00 },
-                { type: "sofa4", name: "Slytherine", category: "Stylish cafe chair", price: 2500.00 },
-                { type: "lamp", name: "Slytherine", category: "Stylish cafe chair", price: 2500.00 },
-                { type: "sofa4", name: "Slytherine", category: "Stylish cafe chair", price: 2500.00 },
-                { type: "lamp", name: "Slytherine", category: "Stylish cafe chair", price: 2500.00 },
-                { type: "sofa2", name: "Slytherine", category: "Stylish cafe chair", price: 2500.00 },
-                { type: "sofa2", name: "Slytherine", category: "Stylish cafe chair", price: 2500.00 },
-                { type: "sofa2", name: "Slytherine", category: "Stylish cafe chair", price: 2500.00 },
-                { type: "sofa2", name: "Slytherine", category: "Stylish cafe chair", price: 2500.00 },
-                { type: "sofa2", name: "Slytherine", category: "Stylish cafe chair", price: 2500.00 },
-                { type: "sofa2", name: "Slytherine", category: "Stylish cafe chair", price: 2500.00 },
-                { type: "sofa2", name: "Slytherine", category: "Stylish cafe chair", price: 2500.00 },
-                { type: "sofa2", name: "Slytherine", category: "Stylish cafe chair", price: 2500.00 },
-            ];
-
-            let productsHTML = '';
-
-            all_products.forEach(item => {
-                productsHTML += 
-                    `<div class="shop-product">
-                        <div class="wrapper">
-                            <img src="upload/products/${item.type}.webp" alt="${item.name}" class="shop-product-image">
-                            <div class="shop-product-content">
-                                <a href="cart.html"><button>Add to cart</button></a>
-                            </div>  
+            // Function to generate HTML for a single product
+            function generateProductHTML(item) {
+                return `<div class="shop-product">
+                    <div class="wrapper">
+                        <img src="upload/products/${item.type}.webp" alt="${item.name}" class="shop-product-image">
+                        <div class="shop-product-content">
+                            <button onclick="cart.addItem({type: '${item.type}', name: '${item.name}', category: '${item.category}', price: ${item.price}}); return false;">Add to cart</button>
+                        </div>  
+                    </div>
+                    <a href="single-product.html" onclick="localStorage.setItem('itemName', '${item.name}'); localStorage.setItem('itemCategory', '${item.category}'); localStorage.setItem('itemPrice', '$${item.price.toFixed(2)}'); localStorage.setItem('itemImage', 'upload/products/${item.type}.webp');">
+                        <div class="shop-product-info">
+                            <h3 class="product-name">${item.name}</h3>
+                            <p class="product-category">Type: ${item.category}</p>
+                            <h3 class="product-price">Price: $${item.price.toFixed(2)}</h3>
                         </div>
-                        <a href="single-product.html">
-                            <div class="shop-product-info">
-                                <h3 class="product-name">${item.name}</h3>
-                                <p class="product-category">Type: ${item.category}</p>
-                                <h3 class="product-price">Price: $${item.price.toFixed(2)}</h3>
-                            </div>
-                        </a>
-                    </div>`;
-            });
+                    </a>
+                </div>`;
+            }
 
-            productContent.innerHTML = productsHTML;
-            setTimeout(() => {
-                handleProducts();
-            }, "10ms")
-            
+            // Function to display products for current page
+            function displayProducts(products) {
+                const startIndex = (currentPage - 1) * PRODUCTS_PER_PAGE;
+                const endIndex = startIndex + PRODUCTS_PER_PAGE;
+                const currentProducts = products.slice(startIndex, endIndex);
+                
+                let productsHTML = '';
+                currentProducts.forEach(item => {
+                    productsHTML += generateProductHTML(item);
+                });
+                productContent.innerHTML = productsHTML;
+            }
 
+            // Function to update pagination
+            function updatePagination(totalProducts) {
+                const totalPages = Math.ceil(totalProducts.length / PRODUCTS_PER_PAGE);
+                let paginationHTML = '';
+                
+                // Previous button
+                paginationHTML += `<a href="#" class="prev" ${currentPage === 1 ? 'style="opacity: 0.5; pointer-events: none;"' : ''}>Previous</a>`;
+                
+                // Page numbers
+                for (let i = 1; i <= totalPages; i++) {
+                    paginationHTML += `<a href="#" class="${currentPage === i ? 'active' : ''}">${i}</a>`;
+                }
+                
+                // Next button
+                paginationHTML += `<a href="#" class="next" ${currentPage === totalPages ? 'style="opacity: 0.5; pointer-events: none;"' : ''}>Next</a>`;
+                
+                paginationContainer.innerHTML = paginationHTML;
+
+                // Add event listeners for pagination
+                paginationContainer.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        if (link.classList.contains('prev')) {
+                            if (currentPage > 1) {
+                                currentPage--;
+                            }
+                        } else if (link.classList.contains('next')) {
+                            if (currentPage < totalPages) {
+                                currentPage++;
+                            }
+                        } else {
+                            currentPage = parseInt(link.textContent);
+                        }
+                        displayProducts(allProducts);
+                        updatePagination(allProducts);
+                    });
+                });
+            }
+
+            // Fetch products from JSON file
+            fetch('data/products.json')
+                .then(response => response.json())
+                .then(data => {
+                    allProducts = data.products;
+                    displayProducts(allProducts);
+                    updatePagination(allProducts);
+                })
+                .catch(error => {
+                    console.error('Error loading products:', error);
+                    productContent.innerHTML = '<p>Error loading products. Please try again later.</p>';
+                });
+
+            // Add event listeners for cart buttons
             document.querySelectorAll('.add-to-cart-button').forEach(button => {
                 button.addEventListener('click', function(event) {
                     event.preventDefault();
@@ -106,7 +153,10 @@
         </ul>
         <div class="side-nav">
             <a href=""><img src="upload/icons/search.svg" alt="search-icon"></a>
-            <a href=""><img src="upload/icons/cart.svg" alt="cart-icon"></a>
+            <a href="cart.html">
+                <img src="upload/icons/cart.svg" alt="cart-icon">
+                <span class="cart-counter">0</span>
+            </a>
         </div>
     </nav>
     <header class="common-header">

@@ -6,25 +6,115 @@
     <link rel="stylesheet" href="scss/pages/single-product.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <script src="/index.js"></script>
+    <script src="js/cart.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
     <title>FURNIO</title>
 
+    <style>
+        .cart-counter {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #B88E2F;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            display: none;
+            font-size: 12px;
+            text-align: center;
+            line-height: 18px;
+        }
+        .side-nav a {
+            position: relative;
+            display: inline-block;
+        }
+        .product-quantity-input {
+            width: 100px;
+            padding: 10px;
+            margin-right: 15px;
+            border: 1px solid #9F9F9F;
+            border-radius: 4px;
+        }
+        .success-message {
+            color: #28a745;
+            margin-top: 10px;
+            display: none;
+            animation: fadeOut 2s forwards;
+        }
+        @keyframes fadeOut {
+            0% { opacity: 1; }
+            70% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+    </style>
+
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-
+            // Get product details from localStorage
             let itemName = localStorage.getItem('itemName');
-            // let itemImage = localStorage.getItem('itemImage');
+            let itemImage = localStorage.getItem('itemImage');
             let itemCategory = localStorage.getItem('itemCategory');
             let itemPrice = localStorage.getItem('itemPrice');
+            let itemType = itemImage ? itemImage.split('/').pop().split('.')[0] : '';
 
-            console.log({ itemName, itemImage, itemCategory, itemPrice });
+            // Parse the price to remove the currency symbol and convert to number
+            let priceValue = itemPrice ? parseFloat(itemPrice.replace('$', '')) : 0;
 
+            // Update product details in the UI
             document.querySelector('.single-product-title').innerText = itemName;
             document.querySelector('.single-product-price').innerText = itemPrice;
-            // document.querySelector('.single-product-image').src = itemImage;
+            document.querySelector('.single-product-image').src = itemImage;
             document.querySelector('.single-product-category').innerText = itemCategory;
-        })
+
+            // Get the quantity input and add to cart button
+            const quantityInput = document.querySelector('.product-quantity-input');
+            const addToCartButton = document.querySelector('.add-to-cart');
+            
+            // Initialize quantity input
+            quantityInput.value = 1;
+            
+            // Add input validation
+            quantityInput.addEventListener('input', function() {
+                let value = parseInt(this.value);
+                if (value < 1) this.value = 1;
+                if (value > 10) this.value = 10;
+                if (isNaN(value)) this.value = 1;
+            });
+
+            // Handle "Add to Cart" button click
+            addToCartButton.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const quantity = parseInt(quantityInput.value);
+                if (quantity < 1 || quantity > 10) {
+                    alert('Please select a quantity between 1 and 10');
+                    return;
+                }
+
+                // Add to cart
+                cart.addItem({
+                    type: itemType,
+                    name: itemName,
+                    category: itemCategory,
+                    price: priceValue,
+                }, quantity);
+
+                // Show success message
+                const successMsg = document.createElement('div');
+                successMsg.className = 'success-message';
+                successMsg.textContent = `Added ${quantity} item(s) to cart`;
+                addToCartButton.parentNode.appendChild(successMsg);
+                
+                // Show the message
+                successMsg.style.display = 'block';
+                
+                // Remove the message after animation
+                setTimeout(() => {
+                    successMsg.remove();
+                }, 2000);
+            });
+        });
     </script>
 </head>
 <body>
@@ -38,7 +128,10 @@
         </ul>
         <div class="side-nav">
             <a href=""><img src="upload/icons/search.svg" alt="search-icon"></a>
-            <a href=""><img src="upload/icons/cart.svg" alt="cart-icon"></a>
+            <a href="cart.html">
+                <img src="upload/icons/cart.svg" alt="cart-icon">
+                <span class="cart-counter">0</span>
+            </a>
         </div>
     </nav>
 <br>    
@@ -76,10 +169,10 @@
                     </div>
                 </div>
                 <div class="product-add-quantity">
-                    <input name="quantity" type="number" value="0" min="1" max="10" class="product-quantity-input">
-                    <a href="cart.html"><button class="add-to-cart">Add to Cart</button></a>
+                    <input name="quantity" type="number" value="1" min="1" max="10" class="product-quantity-input">
+                    <button class="add-to-cart">Add to Cart</button>
                 </div>
-                <p for="quantity" style="font-size: 13px;">*Note: You can order upto 10 at once!</p>
+                <p for="quantity" style="font-size: 13px;">*Note: You can order up to 10 at once!</p>
             </div>
         </div>
     </div>
